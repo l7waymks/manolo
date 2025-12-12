@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Espiano - تعلم الإسبانية مجاناً</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined|Material+Icons+Round" rel="stylesheet"/>
+</head>
+<body class="light-mode">
+    <!-- الصفحة الرئيسية -->
+    <div id="welcomePage" class="page active">
+        <div class="container">
+            <!-- الجانب الأيسر (النموذج) -->
+            <div class="form-section">
+                <div class="form-content">
+                    <h1 class="form-title">
+                        ابدأ رحلتك الآن
+                    </h1>
+                    
+                    <button class="btn btn-primary" id="startFreeBtn">
+                        ابدأ مجاناً
+                    </button>
+                    
+                    <button class="btn btn-secondary" id="loginBtn">
+                        لدي حساب بالفعل
+                    </button>
+                    
+                    <div class="divider">
+                        <span>أو</span>
+                    </div>
+                    
+                    <div class="social-buttons">
+                        <button class="btn btn-social google-btn">
+                            <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+                            </svg>
+                            <span>المتابعة باستخدام Google</span>
+                        </button>
+                        
+                        <button class="btn btn-social facebook-btn">
+                            <svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24">
+                                <path clip-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" fill-rule="evenodd"></path>
+                            </svg>
+                            <span>المتابعة باستخدام Facebook</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- زر تبديل الوضع الداكن -->
+                <button class="theme-toggle" id="themeToggle">
+                    <span class="material-icons-outlined dark-icon">dark_mode</span>
+                    <span class="material-icons-outlined light-icon">light_mode</span>
+                </button>
+            </div>
+            
+            <!-- الجانب الأيمن (الشعار) -->
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="brand-title">Espiano</h1>
+                    <p class="brand-tagline">
+                        تعلم الإسبانية مجاناً.
+                        <br/>
+                        إلى الأبد.
+                    </p>
+                </div>
+                <div class="hero-overlay"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة تسجيل الدخول -->
+    <div id="loginPage" class="page">
+        <div class="login-container">
+            <!-- الجانب الأيمن للشعار (للكمبيوتر) -->
+            <div class="login-hero">
+                <div class="login-hero-overlay"></div>
+                <div class="login-hero-content">
+                    <h1 class="login-brand-title">Espiano</h1>
+                    <div class="login-brand-tagline">
+                        <p class="login-tagline-text">تعلم الإسبانية مجانًا.</p>
+                        <p class="login-tagline-text">إلى الأبد.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الجانب الأيسر للنموذج -->
+            <div class="login-form-section">
+                <div class="login-form-content">
+                    <h2 class="login-form-title">
+                        تسجيل الدخول
+                    </h2>
+                    
+                    <form id="loginForm" class="login-form">
+                        <div class="login-form-group">
+                            <input type="email" id="loginEmail" name="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
+                            <label for="loginEmail" class="sr-only">البريد الإلكتروني</label>
+                        </div>
+                        
+                        <div class="login-form-group">
+                            <input type="password" id="loginPassword" name="password" placeholder="كلمة المرور" autocomplete="current-password" required>
+                            <label for="loginPassword" class="sr-only">كلمة المرور</label>
+                        </div>
+                        
+                        <div class="login-form-actions">
+                            <button type="submit" class="btn btn-primary btn-login">
+                                دخول
+                            </button>
+                            
+                            <button type="button" class="btn btn-secondary btn-login" id="backFromLoginBtn">
+                                العودة
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- زر تبديل الوضع الداكن في صفحة تسجيل الدخول -->
+        <button class="theme-toggle login-theme-toggle" id="loginThemeToggle">
+            <span class="material-icons-outlined dark-icon">dark_mode</span>
+            <span class="material-icons-outlined light-icon">light_mode</span>
+        </button>
+    </div>
+
+    <!-- صفحة تعيين الهدف اليومي -->
+    <div id="goalPage" class="page">
+        <div class="goal-container">
+            <!-- الجانب الأيمن للشعار (للكمبيوتر) -->
+            <div class="goal-hero">
+                <div class="goal-hero-content">
+                    <h1 class="goal-brand-title">Espiano</h1>
+                    <p class="goal-brand-tagline">
+                        تعلم الإسبانية مجانًا.<br/>
+                        إلى الأبد.
+                    </p>
+                </div>
+            </div>
+
+            <!-- الجانب الأيسر للنموذج -->
+            <div class="goal-form-section">
+                <!-- الشعار للجوال -->
+                <div class="mobile-logo">
+                    <h1 class="mobile-brand-title">Espiano</h1>
+                </div>
+
+                <div class="goal-form-content">
+                    <h2 class="goal-form-title">
+                        كم دقيقة تريد أن تتعلم يومياً؟
+                    </h2>
+                    
+                    <form id="goalForm" class="goal-options">
+                        <label class="goal-option">
+                            <input type="radio" name="goal" value="easy">
+                            <span class="goal-option-text">سهل</span>
+                            <span class="goal-option-time">5 دقائق</span>
+                        </label>
+                        
+                        <label class="goal-option">
+                            <input type="radio" name="goal" value="normal">
+                            <span class="goal-option-text">عادي</span>
+                            <span class="goal-option-time">10 دقائق</span>
+                        </label>
+                        
+                        <label class="goal-option">
+                            <input type="radio" name="goal" value="serious">
+                            <span class="goal-option-text">جدي</span>
+                            <span class="goal-option-time">20 دقيقة</span>
+                        </label>
+                        
+                        <label class="goal-option">
+                            <input type="radio" name="goal" value="insane">
+                            <span class="goal-option-text">جنوني</span>
+                            <span class="goal-option-time">30+ دقيقة</span>
+                        </label>
+                    </form>
+
+                    <div class="goal-buttons">
+                        <button class="btn btn-primary btn-goal" id="continueBtn">
+                            متابعة
+                        </button>
+                        
+                        <button class="btn btn-secondary btn-goal" id="backBtn">
+                            العودة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- زر تبديل الوضع الداكن في صفحة الهدف -->
+        <button class="theme-toggle goal-theme-toggle" id="goalThemeToggle">
+            <span class="material-icons-outlined dark-icon">dark_mode</span>
+            <span class="material-icons-outlined light-icon">light_mode</span>
+        </button>
+    </div>
+
+    <!-- صفحة إنشاء الحساب -->
+    <div id="createAccountPage" class="page">
+        <div class="account-container">
+            <!-- الجانب الأيمن للشعار (للكمبيوتر) -->
+            <div class="account-hero">
+                <div class="account-overlay"></div>
+                <div class="account-hero-content">
+                    <h2 class="account-brand-title">Espiano</h2>
+                    <p class="account-brand-tagline">
+                        تعلم الإسبانية مجانًا.
+                        <br/>
+                        إلى الأبد.
+                    </p>
+                </div>
+            </div>
+
+            <!-- الجانب الأيسر للنموذج -->
+            <div class="account-form-section">
+                <div class="account-form-content">
+                    <div class="account-header">
+                        <h1 class="account-title">
+                            إنشاء حساب
+                        </h1>
+                        <p class="account-subtitle">
+                            ستحتاج لهذا لحفظ تقدمك.
+                        </p>
+                    </div>
+                    
+                    <form id="accountForm" class="account-form">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="الاسم" required>
+                            <label for="name" class="sr-only">الاسم</label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
+                            <label for="email" class="sr-only">البريد الإلكتروني</label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="password" id="password" name="password" placeholder="كلمة المرور" autocomplete="current-password" required>
+                            <label for="password" class="sr-only">كلمة المرور</label>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-account">
+                                إنشاء حساب
+                            </button>
+                            
+                            <button type="button" class="btn btn-secondary btn-account" id="backToGoalBtn">
+                                العودة
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- زر تبديل الوضع الداكن في صفحة الحساب -->
+        <button class="theme-toggle account-theme-toggle" id="accountThemeToggle">
+            <span class="material-icons-outlined dark-icon">dark_mode</span>
+            <span class="material-icons-outlined light-icon">light_mode</span>
+        </button>
+    </div>
+
+    <!-- صفحة لوحة التحكم (Dashboard) -->
+    <div id="dashboardPage" class="page">
+        <div class="dashboard-container">
+            <!-- الشريط الجانبي -->
+            <aside class="dashboard-sidebar">
+                <div class="sidebar-header">
+                    <h1 class="sidebar-logo">Espiano</h1>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a class="nav-item" href="#">
+                        <span class="nav-icon material-icons-outlined">email</span>
+                        <span class="nav-text">المراسلة</span>
+                    </a>
+                    <a class="nav-item" href="#">
+                        <span class="nav-icon material-icons-outlined">menu_book</span>
+                        <span class="nav-text">الدروس</span>
+                    </a>
+                    <a class="nav-item active" href="#">
+                        <span class="nav-icon material-icons-outlined">home</span>
+                        <span class="nav-text">تعلّم</span>
+                    </a>
+                    <a class="nav-item" href="#">
+                        <span class="nav-icon material-icons-outlined">military_tech</span>
+                        <span class="nav-text">الترتيب</span>
+                    </a>
+                    <a class="nav-item" href="#">
+                        <span class="nav-icon material-icons-outlined">smart_toy</span>
+                        <span class="nav-text">المعلم AI</span>
+                    </a>
+                    <a class="nav-item" href="#">
+                        <span class="nav-icon material-icons-outlined">storefront</span>
+                        <span class="nav-text">المتجر</span>
+                    </a>
+                    <a class="nav-item" href="#">
+                        <span class="nav-icon material-icons-outlined">person</span>
+                        <span class="nav-text">الحساب</span>
+                    </a>
+                </nav>
+                
+                <div class="sidebar-footer">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <span id="userInitial">U</span>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name" id="userName">المستخدم</span>
+                            <span class="user-email" id="userEmail">email@example.com</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- المحتوى الرئيسي -->
+            <main class="dashboard-main">
+                <!-- الوحدات التعليمية -->
+                <div class="modules-section">
+                    <!-- الوحدة الأولى -->
+                    <div class="module-card primary-module">
+                        <div class="module-header">
+                            <div>
+                                <h2 class="module-title">المقدمة</h2>
+                                <p class="module-description">ابدأ رحلتك مع الأساسيات والتحيات.</p>
+                            </div>
+                            <div class="module-number">UNIT 1</div>
+                        </div>
+                        
+                        <div class="module-lessons">
+                            <div class="lesson-main active-lesson">
+                                <div class="lesson-icon">
+                                    <span class="material-icons-round">star</span>
+                                </div>
+                                <div class="lesson-tooltip">ابدأ الدرس</div>
+                            </div>
+                            <div class="lesson-locked">
+                                <div class="lesson-icon">
+                                    <span class="material-icons-outlined">lock</span>
+                                </div>
+                            </div>
+                            <div class="lesson-locked">
+                                <div class="lesson-icon">
+                                    <span class="material-icons-outlined">lock</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الوحدة الثانية -->
+                    <div class="module-card secondary-module">
+                        <div class="module-header">
+                            <div>
+                                <h2 class="module-title">التعارف</h2>
+                                <p class="module-description">تعلم كيف تقدم نفسك والآخرين.</p>
+                            </div>
+                            <div class="module-number">UNIT 2</div>
+                        </div>
+                        
+                        <div class="module-lessons">
+                            <div class="lesson-locked">
+                                <div class="lesson-icon">
+                                    <span class="material-icons-outlined">lock</span>
+                                </div>
+                            </div>
+                            <div class="lesson-locked">
+                                <div class="lesson-icon">
+                                    <span class="material-icons-outlined">lock</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- الشريط الجانبي الأيمن -->
+            <aside class="dashboard-right-sidebar">
+                <!-- معلومات اللغة والإحصائيات -->
+                <div class="stats-card">
+                    <div class="language-selector">
+                        <div class="language-flag">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Cpath fill='%23c60b1e' d='M0 0h640v480H0z'/%3E%3Cpath fill='%23ffc400' d='M0 0h640v320H0z'/%3E%3Cpath fill='%23c60b1e' d='M0 0h640v160H0z'/%3E%3C/svg%3E" alt="Spanish Flag">
+                        </div>
+                        <span class="language-name">الإسبانية</span>
+                    </div>
+                    
+                    <div class="stats-items">
+                        <div class="stat-item">
+                            <span class="stat-icon material-icons-round" style="color: #f97316;">local_fire_department</span>
+                            <span class="stat-value" id="streakCount">1</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon material-icons-round" style="color: #3b82f6;">bolt</span>
+                            <span class="stat-value" id="energyCount">100</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon material-icons-round" style="color: #ef4444;">favorite</span>
+                            <span class="stat-value" id="heartCount">5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الهدف اليومي -->
+                <div class="goal-card">
+                    <div class="card-header">
+                        <h3 class="card-title">الهدف اليومي</h3>
+                        <button class="edit-btn" id="editGoalBtn">تعديل</button>
+                    </div>
+                    
+                    <div class="goal-progress">
+                        <div class="progress-info">
+                            <span class="progress-count" id="xpEarned">0</span>
+                            <span class="progress-label">XP المكتسبة</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="goalProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الدوري الأسبوعي -->
+                <div class="league-card">
+                    <div class="card-header">
+                        <h3 class="card-title">الدوري الأسبوعي</h3>
+                        <button class="view-btn">عرض</button>
+                    </div>
+                    
+                    <div class="league-info">
+                        <div class="league-icon">
+                            <span class="material-icons-round">shield</span>
+                        </div>
+                        <div class="league-details">
+                            <div class="league-name">دوري الياقوت</div>
+                            <div class="league-rank">أنت في المركز #3</div>
+                        </div>
+                    </div>
+                    
+                    <div class="top-player">
+                        <div class="player-info">
+                            <div class="player-avatar">S</div>
+                            <span class="player-name">سارة محمد</span>
+                        </div>
+                        <span class="player-xp">XP 2400</span>
+                    </div>
+                </div>
+
+                <!-- اشتراك Premium -->
+                <div class="premium-card">
+                    <div class="premium-badge">
+                        <span>Premium</span>
+                        <span class="material-icons-round">crown</span>
+                    </div>
+                    <h3 class="premium-title">Espiano Plus</h3>
+                    <p class="premium-description">بدون إعلانات، قلوب لا نهائية، واختبارات مخصصة.</p>
+                </div>
+
+                <!-- روابط -->
+                <div class="footer-links">
+                    <a href="#">حول</a>
+                    <a href="#">المدونة</a>
+                    <a href="#">الوظائف</a>
+                    <a href="#">الشروط</a>
+                    <a href="#">الخصوصية</a>
+                </div>
+            </aside>
+
+            <!-- شريط التنقل للجوال -->
+            <div class="mobile-nav">
+                <a class="mobile-nav-item" href="#">
+                    <span class="material-icons-outlined">home</span>
+                </a>
+                <a class="mobile-nav-item" href="#">
+                    <span class="material-icons-outlined">military_tech</span>
+                </a>
+                <a class="mobile-nav-item active" href="#">
+                    <span class="material-icons-round">menu_book</span>
+                </a>
+                <a class="mobile-nav-item" href="#">
+                    <span class="material-icons-outlined">person</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- زر تبديل الوضع الداكن في لوحة التحكم -->
+        <button class="theme-toggle dashboard-theme-toggle" id="dashboardThemeToggle">
+            <span class="material-icons-outlined dark-icon">dark_mode</span>
+            <span class="material-icons-outlined light-icon">light_mode</span>
+        </button>
+        
+        <!-- زر تسجيل الخروج -->
+        <button class="logout-btn" id="logoutBtn">
+            <span class="material-icons-outlined">logout</span>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
